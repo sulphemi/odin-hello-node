@@ -24,6 +24,8 @@ const server = http.createServer((req, res) => {
             serveFile(res, "contact-me.html");
             break;
         default:
+            res.writeHead(404, { "Content-Type" : "text" });
+            res.end("Not found :c");
             break;
     }
 });
